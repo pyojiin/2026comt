@@ -1,0 +1,51 @@
+과제1 (주문량 계산기)
+people = int(input("참석자의 수를 입력하시오: "))
+
+chicken = people * 1
+beer = people * 2
+cake = people * 4
+
+print()
+print("치킨의 수: ", chicken)
+print("맥주의 수: ", beer)
+print("케익의 수: ", cake)
+
+
+과제2 (BMI 계산기)
+weight = float(input("체중(kg) 입력>> "))
+
+height = float(input("키(cm) 입력>> "))
+
+height = height / 100
+
+bmi = weight / (height * height)
+
+print("BMI :", bmi)
+
+
+과제3 (도형 넓이 계산기)
+a = float(input("첫 번째 값 입력>> "))
+b = float(input("두 번째 값 입력>> "))
+c = float(input("세 번째 값 입력>> "))
+pi = 3.141592
+
+square = a ** 2
+rectangle = a * b
+triangle = a * b / 2
+parallelogram = a * b
+trapezoid = c * (a + b) / 2
+box = 2*a*b + 2*a*c + 2*b*c
+cube = 6 * a ** 2
+
+R = max(a, b)   # 둘 중 큰 값을 큰 반지름으로
+r = min(a, b)   # 둘 중 작은 값을 작은 반지름으로
+ring = pi * (R ** 2 - r ** 2)
+
+print("Square의 한 변의 길이는 {}이고, 넓이는 {}".format(a, square))
+print("Rectangle의 가로 {}, 세로 {}이고, 넓이는 {}".format(a, b, rectangle))
+print("Triangle의 밑변 {}, 높이 {}이고, 넓이는 {}".format(a, b, triangle))
+print("Parallelogram의 밑변 {}, 높이 {}이고, 넓이는 {}".format(a, b, parallelogram))
+print("Trapezoid의 윗변 {}, 아랫변 {}, 높이 {}이고, 넓이는 {}".format(a, b, c, trapezoid))
+print("Rectangular Box의 세 변은 {}, {}, {}이고, 겉넓이는 {}".format(a, b, c, box))
+print("Cube의 한 변의 길이는 {}이고, 겉넓이는 {}".format(a, cube))
+print("Circular Ring의 큰 반지름 {}, 작은 반지름 {}이고, 넓이는 {:.2f}".format(R, r
