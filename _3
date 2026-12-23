@@ -1,0 +1,45 @@
+과제1
+code = input("3자리 2진수 입력>> ")
+
+a = int(code[0])
+b = int(code[1])
+c = int(code[2])
+
+result = a * 2**2 + b * 2**1 + c * 2**0
+
+print("10진수: {}".format(result))
+
+과제2
+code = input("2진수 입력>> ")
+
+a = int(code[0])
+b = int(code[1])
+c = int(code[2])
+d = int(code[4])
+e = int(code[5])
+
+result = a * 2**2 + b * 2**1 + c * 2**0 + d * 2**-1 + e * 2**-2
+
+print("변환된 10진수 : {}".format(result))
+
+과제3
+#CT문제정의
+#N*N*N 로 구성된 큐브의 보이는 면에 스티커를 붙이기 위한 스티커 개수 찾기
+
+#핵심 아이디어
+# 전체 조각 수 = n*n*n
+# 전체 면 수 = 조각 수 * 6 (조각 하나에 면이 6개)
+# 보이는 면 수 = n*n*6 (큰 큐브의 한 면에 n*n개, 면이 6개)
+# 숨겨진 면 수 = 전체 면 수 - 보이는 면 수
+
+n = int(input("n*n*n에서 n의 값 입력:"))
+
+total = n * n * n
+faces = total * 6
+sticker = n * n * 6
+hidden = faces - sticker
+
+print("{}*{}*{} 로 구성된 큐브의 전체 개수는 {}개 입니다.".format(n, n, n, total))
+print("{}*{}*{} 로 구성된 큐브의 전체 조각의 면수는 {}개 입니다.".format(n, n, n, faces))
+print("{}*{}*{} 로 구성된 큐브의 숨겨진 조각의 면수는 {}개 입니다.".format(n, n, n, hidden))
+print("{}*{}*{} 로 구성된 큐브의 보이는 면에 스티커를 붙이기 위한 스티커 개수는 {}개 입니다.".format(n, n, n, sticker))
