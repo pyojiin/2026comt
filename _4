@@ -1,0 +1,74 @@
+마을 그리기 과제
+
+import turtle
+t = turtle.Turtle()
+t.shape('turtle')
+turtle.setup(1000, 600)
+turtle.bgcolor('lightblue')
+t.speed(0)
+t.penup()
+
+def box(x, y, w, h, color):
+    t.goto(x, y)
+    t.fillcolor(color)
+    t.begin_fill()
+    t.goto(x + w, y)
+    t.goto(x + w, y + h)
+    t.goto(x, y + h)
+    t.end_fill()
+
+def triangle(x, y, w, h, color):
+    t.goto(x, y)
+    t.fillcolor(color)
+    t.begin_fill()
+    t.goto(x + w, y)
+    t.goto(x + w / 2, y + h)
+    t.end_fill()
+
+def house(x, wall, roof):
+    box(x, -50, 100, 90, wall)
+    box(x + 35, -50, 30, 50, 'white')
+    triangle(x, 40, 100, 70, roof)
+
+def tree(x, color):
+    box(x + 35, -50, 30, 60, 'peru')
+    triangle(x, 10, 100, 100, color)
+    triangle(x + 10, 70, 80, 90, color)
+
+box(-500, -300, 1000, 250, 'lightgreen')
+box(-500, -230, 1000, 130, 'lightgray')
+
+tree(-480, 'mediumseagreen')
+house(-360, 'lavenderblush', 'hotpink')
+house(-240, 'lemonchiffon', 'orange')
+house(-120, 'lavender', 'mediumpurple')
+tree(0, 'yellowgreen')
+tree(380, 'mediumseagreen')
+
+box(120, -50, 70, 100, 'lightpink')
+box(205, -50, 70, 150, 'plum')
+box(290, -50, 70, 200, 'mediumpurple')
+
+box(-380, -180, 120, 40, 'hotpink')
+box(-350, -140, 60, 30, 'hotpink')
+t.goto(-350, -180)
+t.dot(30, 'black')
+t.goto(-290, -180)
+t.dot(30, 'black')
+
+box(-60, -180, 120, 40, 'orange')
+box(-30, -140, 60, 30, 'orange')
+t.goto(-30, -180)
+t.dot(30, 'black')
+t.goto(30, -180)
+t.dot(30, 'black')
+
+box(260, -180, 120, 40, 'purple')
+box(290, -140, 60, 30, 'purple')
+t.goto(290, -180)
+t.dot(30, 'black')
+t.goto(350, -180)
+t.dot(30, 'black')
+
+t.hideturtle()
+turtle.done()
