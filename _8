@@ -1,0 +1,34 @@
+def sumbit_assignment(on_time, late_min, has_comment, penalty):
+    score = 100
+
+    # 규칙 1. 늦게 내면 감점
+    if on_time == False:
+        if late_min <= 10:
+            score = score - 10  
+        elif late_min <= 60:
+            score = score - 20 
+        else:
+            score = score - 40 
+
+    # 규칙 2. 주석이 없으면 20점 감점
+    if has_comment == False:
+        score = score - 20
+
+    # 규칙 3. 감점은 최대 10점까지만
+    if penalty > 10:
+        penalty = 10
+    score = score - penalty
+
+    # 점수를 학점으로 바꾸기
+    if score >= 90:
+        return 'A'
+    elif score >= 80:
+        return 'B'
+    elif score >= 70:
+        return 'C'
+    elif score >= 60:
+        return 'D'
+    else:
+        return 'F'
+
+print(sumbit_assignment(True, 0, True, 8))
